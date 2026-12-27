@@ -7,6 +7,7 @@ import MapSection from './components/MapSection'
 import InteractiveMap from './components/InteractiveMap'
 import AboutSection from './components/AboutSection'
 import WhyChooseUs from './components/WhyChooseUs'
+import ExperienceSection from './components/ExperienceSection'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <InteractiveMap />
         <AboutSection />
         <WhyChooseUs />
+        <ExperienceSection />
       </main>
     </div>
   )
