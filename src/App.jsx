@@ -14,6 +14,7 @@ import ExperienceSection from './components/ExperienceSection'
 import DistrictSection from './components/DistrictSection'
 
 import DestinationDetails from './pages/DestinationDetails'
+import ContactSection from './components/ContactSection'
 
 function HomePage() {
   return (
@@ -28,6 +29,7 @@ function HomePage() {
       <WhyChooseUs />
       <ExperienceSection />
       <DistrictSection />
+      <ContactSection />
     </>
   )
 }
