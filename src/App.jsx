@@ -15,6 +15,7 @@ import DistrictSection from './components/DistrictSection'
 
 import DestinationDetails from './pages/DestinationDetails'
 import ContactSection from './components/ContactSection'
+import Footer from './components/Footer'
 
 function HomePage() {
   return (
@@ -30,6 +31,7 @@ function HomePage() {
       <ExperienceSection />
       <DistrictSection />
       <ContactSection />
+      <Footer />
     </>
   )
 }
