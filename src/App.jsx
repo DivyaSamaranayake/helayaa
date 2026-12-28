@@ -9,6 +9,7 @@ import AboutSection from './components/AboutSection'
 import WhyChooseUs from './components/WhyChooseUs'
 import ExperienceSection from './components/ExperienceSection'
 import DistrictSection from './components/DistrictSection'
+import SearchSection from './components/SearchSection'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
 
       <main>
         <Hero />
+        <SearchSection />
         <DestinationSection />
         <CategorySection />
         <MapSection />
