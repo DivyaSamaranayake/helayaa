@@ -8,6 +8,7 @@ import {
   MoveUpRight,
 } from 'lucide-react'
 import destinations from '../data/destinations'
+import { Link } from 'react-router-dom'
 
 function DestinationSection() {
   const scrollRef = useRef(null)
@@ -123,16 +124,13 @@ function DestinationSection() {
                   {destination.description}
                 </p>
 
-                <a
-                  href={`#destination-${destination.id}`}
-                  className="inline-flex items-center gap-2 text-[#F1D5A8] text-sm font-bold group/link"
+                <Link
+                   to={`/destinations/${destination.id}`}
+                   className="inline-flex items-center gap-2 text-sm font-bold text-[#E9C58B] hover:text-white transition-colors duration-300"
                 >
-                  Read More
-                  <MoveUpRight
-                    size={17}
-                    className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform"
-                  />
-                </a>
+                   Read More
+                  <MoveUpRight size={17} />
+                </Link>
               </div>
             </motion.article>
           ))}

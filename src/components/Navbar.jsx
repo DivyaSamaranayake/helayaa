@@ -1,18 +1,65 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Compass } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const location = useLocation()
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Destinations', href: '#destinations' },
-    { name: 'Explore', href: '#explore' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#home', id: 'home' },
+    { name: 'Destinations', href: '#destinations', id: 'destinations' },
+    { name: 'Explore', href: '#explore', id: 'explore' },
+    { name: 'About Us', href: '#about', id: 'about' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
   ]
+
+  useEffect(() => {
+    setMenuOpen(false)
+
+    if (location.pathname !== '/') {
+      setActiveSection('')
+      return
+    }
+
+    const updateActiveSection = () => {
+      const scrollPosition = window.scrollY + 150
+
+      let currentSection = 'home'
+
+      navLinks.forEach((link) => {
+        const section = document.getElementById(link.id)
+
+        if (section && section.offsetTop <= scrollPosition) {
+          currentSection = link.id
+        }
+      })
+
+      setActiveSection(currentSection)
+    }
+
+    updateActiveSection()
+
+    window.addEventListener('scroll', updateActiveSection, {
+      passive: true,
+    })
+
+    window.addEventListener('resize', updateActiveSection)
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [location.pathname])
+
+  const getLinkHref = (href) => {
+    return location.pathname === '/' ? href : `/${href}`
+  }
+
+  const isHomePage = location.pathname === '/'
 
   return (
     <header className="sticky top-0 z-50 bg-[#FFFEFA]/95 backdrop-blur-xl border-b border-[#173F35]/10">
@@ -20,7 +67,7 @@ function Navbar() {
         <div className="h-[82px] flex items-center justify-between">
 
           {/* Brand */}
-          <a href="#home" className="flex items-center gap-3">
+          <a href={getLinkHref('#home')} className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-[#173F35] flex items-center justify-center shadow-md">
               <span className="text-[#E9C58B] text-2xl font-bold">
                 හෙ
@@ -38,23 +85,32 @@ function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-9">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="relative text-[13px] font-semibold text-[#354B43] hover:text-[#B77945] transition-colors duration-300 group"
-              >
-                {link.name}
-                <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-[#C58B52] group-hover:w-full transition-all duration-300" />
-              </a>
-            ))}
+          <div className="hidden lg:flex items-center gap-2">
+            {navLinks.map((link) => {
+              const isActive =
+                isHomePage && activeSection === link.id
+
+              return (
+                <a
+                  key={link.name}
+                  href={getLinkHref(link.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`px-4 py-2.5 rounded-full text-[13px] font-semibold transition-all duration-300 ${
+                    isActive
+                      ? 'bg-[#173F35] text-white shadow-sm'
+                      : 'text-[#354B43] hover:bg-[#E9E2D0]/70 hover:text-[#AD713A]'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              )
+            })}
           </div>
 
           {/* Explore Button */}
           <div className="hidden lg:block">
             <a
-              href="#destinations"
+              href={getLinkHref('#destinations')}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#C58B52] text-white text-sm font-bold hover:bg-[#AD713A] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
             >
               <Compass size={17} />
@@ -83,20 +139,30 @@ function Navbar() {
               transition={{ duration: 0.25 }}
               className="lg:hidden overflow-hidden"
             >
-              <div className="pb-6 pt-2 border-t border-[#173F35]/10 flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="px-4 py-3.5 rounded-xl text-sm font-semibold text-[#173F35] hover:bg-[#E9E2D0]/60 transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                ))}
+              <div className="pb-6 pt-3 border-t border-[#173F35]/10 flex flex-col gap-1">
+                {navLinks.map((link) => {
+                  const isActive =
+                    isHomePage && activeSection === link.id
+
+                  return (
+                    <a
+                      key={link.name}
+                      href={getLinkHref(link.href)}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`px-4 py-3.5 rounded-xl text-sm font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-[#173F35] text-white'
+                          : 'text-[#173F35] hover:bg-[#E9E2D0]/60'
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  )
+                })}
 
                 <a
-                  href="#destinations"
+                  href={getLinkHref('#destinations')}
                   onClick={() => setMenuOpen(false)}
                   className="mt-3 flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#C58B52] text-white font-bold text-sm"
                 >
