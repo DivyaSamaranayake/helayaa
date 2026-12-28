@@ -356,6 +356,79 @@ function DestinationDetails() {
         </div>
       </section>
 
+      {/* Visitor Information */}
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mb-24 py-12"
+      >
+      <div className="mb-14 text-center">
+         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#AD713A]">
+           Plan Your Visit
+        </p>
+
+        <h2 className="mt-2 font-heading text-3xl font-bold text-[#173F35] md:text-4xl">
+           Visitor Information
+        </h2>
+
+        <p className="mx-auto mt-3 max-w-2xl text-gray-600">
+           Everything you need to know before visiting {destination.name}.
+        </p>
+      </div>
+
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+        <div className="rounded-2xl border border-[#E9E2D0] bg-white p-6 shadow-sm">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F3F0E8] text-[#AD713A]">
+          <Compass size={23} />
+          </div>
+
+          <h3 className="mb-2 text-lg font-bold text-[#173F35]">
+            Entrance Fees
+          </h3>
+
+          <p className="leading-relaxed text-gray-600">
+            {destination.entranceFee}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#E9E2D0] bg-white p-6 shadow-sm">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F3F0E8] text-[#AD713A]">
+            <Clock size={23} />
+          </div>
+
+          <h3 className="mb-2 text-lg font-bold text-[#173F35]">
+             Opening Hours
+          </h3>
+
+          <p className="leading-relaxed text-gray-600">
+             {destination.openingHours}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-2xl bg-[#F3F0E8] p-6">
+         <div className="flex items-start gap-3">
+            <Lightbulb
+              size={22}
+              className="mt-1 shrink-0 text-[#AD713A]"
+            />
+
+           <div>
+             <h3 className="mb-2 font-bold text-[#173F35]">
+               Helpful Visitor Note
+             </h3>
+
+             <p className="leading-relaxed text-gray-700">
+               {destination.visitorNote}
+             </p>
+           </div>
+         </div>
+      </div>
+      </motion.section>
+
+
+
       {/* Travel Guide */}
       <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-20 md:py-28">
         <div className="text-center max-w-2xl mx-auto mb-14">

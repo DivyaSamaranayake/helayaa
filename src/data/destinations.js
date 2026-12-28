@@ -38,6 +38,10 @@ const destinations = [
       'Check current entrance arrangements before visiting.',
     ],
 
+    entranceFee: 'Ticket required. Prices vary by visitor category.',
+    openingHours: '7:00 AM – 5:00 PM',
+    visitorNote: 'Check the Central Cultural Fund for current ticket prices before visiting.',
+
     nearbyPlaces: [
       'Pidurangala Rock',
       'Dambulla Cave Temple',
@@ -89,6 +93,10 @@ const destinations = [
       'Start hikes early in the morning.',
       'Allow extra time for scenic train journeys.',
     ],
+
+    entranceFee: 'No general entrance fee. Individual attractions may charge admission.',
+    openingHours: 'Varies depending on the attraction.',
+    visitorNote: 'Check admission requirements for specific attractions before visiting.',
 
     nearbyPlaces: [
       'Diyaluma Falls',
@@ -142,6 +150,10 @@ const destinations = [
       'Carry some cash for small local businesses.',
     ],
 
+    entranceFee: 'Generally free public beach access.',
+    openingHours: 'Open access; individual businesses may have their own hours.',
+    visitorNote: 'Follow local beach safety advice and be mindful of sea conditions.',
+
     nearbyPlaces: [
       'Weligama Beach',
       'Coconut Tree Hill',
@@ -194,6 +206,10 @@ const destinations = [
       'Allow time to explore the small streets and shops.',
     ],
 
+    entranceFee: 'Free access to the fort area. Some museums and attractions charge admission.',
+    openingHours: 'The fort area is generally accessible throughout the day.',
+    visitorNote: 'Check individual museum opening hours before planning your visit.',
+
     nearbyPlaces: [
       'Unawatuna Beach',
       'Jungle Beach',
@@ -245,6 +261,10 @@ const destinations = [
       'Check park opening arrangements before travelling.',
     ],
 
+    entranceFee: 'Entrance and safari fees apply. Charges vary by visitor category and vehicle.',
+    openingHours: 'Park visiting hours depend on the official entry schedule.',
+    visitorNote: 'Arrange your safari with an authorised operator and confirm current fees and entry times.',
+
     nearbyPlaces: [
       'Kataragama',
       'Bundala National Park',
@@ -295,6 +315,10 @@ const destinations = [
       'Never enter pools during heavy rain or strong currents.',
       'Consider a local guide for unfamiliar routes.',
     ],
+
+    entranceFee: 'Access charges may vary depending on the route and local arrangements.',
+    openingHours: 'No fixed visiting hours confirmed.',
+    visitorNote: 'Check local access conditions and avoid visiting during heavy rain or unsafe water conditions.',
 
     nearbyPlaces: [
       'Ella',
